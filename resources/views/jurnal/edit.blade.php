@@ -29,6 +29,15 @@
                 @method('PUT')
 
                 <div class="mb-3">
+                    <label for="tanggal" class="form-label">Tanggal *</label>
+                    <input type="date" class="form-control @error('tanggal') is-invalid @enderror"
+                           id="tanggal" name="tanggal" value="{{ old('tanggal', $jurnal->tanggal) }}" required>
+                    @error('tanggal')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="mb-3">
                     <label for="jam_datang" class="form-label">Jam Datang *</label>
                     <input type="time" class="form-control @error('jam_datang') is-invalid @enderror"
                            id="jam_datang" name="jam_datang" value="{{ old('jam_datang', $jurnal->jam_datang) }}" required>
